@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>File2DyLib — iOS Build Workspace</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d12;--panel:#111923;--line:#24313e;--muted:#91a1b1;--text:#edf5f7;--mint:#69f0c1;--blue:#71baff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183b3a 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    main{width:min(920px,100%);margin:auto;padding:28px 18px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:54px}.brand{font-weight:850;letter-spacing:.13em;font-size:14px}.brand span{color:var(--mint)}.status{font-size:12px;color:var(--mint);border:1px solid #285b4c;border-radius:99px;padding:5px 10px}
+    .eyebrow{color:var(--mint);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(38px,8vw,66px);line-height:1.02;letter-spacing:-.055em;margin:14px 0}.hero h1 em{font-style:normal;color:var(--mint)}.hero p{color:var(--muted);max-width:570px;font-size:16px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 42px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:12px 17px;font-weight:750;border:1px solid var(--line);color:var(--text);background:#121d27}.btn.primary{background:var(--mint);color:#06120f;border-color:var(--mint)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:linear-gradient(145deg,#141f2a,#0e151d);border:1px solid var(--line);border-radius:17px;padding:19px}.num{font-size:12px;color:var(--mint);font-weight:800;letter-spacing:.12em}.card h2{font-size:17px;margin:9px 0 6px}.card p{color:var(--muted);font-size:13px;margin:0}
+    .section{margin-top:42px}.section h2{font-size:20px;letter-spacing:-.02em}.notice{border:1px solid #51452b;background:#211d14;border-radius:14px;padding:15px 16px;color:#e8d8ae;font-size:13px}.notice strong{color:#fff0c8}
+    footer{margin-top:42px;color:#647484;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand">FILE<span>2</span>DYLIB</div><div class="status">● GITHUB WORKSPACE</div></header>
+  <section class="hero">
+    <div class="eyebrow">iOS build workspace</div>
+    <h1>Build from your<br><em>iPhone.</em></h1>
+    <p>A lightweight front page for the File2DyLib project. Use GitHub Actions to run supported iOS project builds in the cloud — no Mac required on your side.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/mylovestroblox-create/File2DyLib/actions">Open build workflow ↗</a>
+      <a class="btn" href="https://github.com/mylovestroblox-create/File2DyLib">View repository ↗</a>
+    </div>
+  </section>
+  <section class="grid">
+    <article class="card"><div class="num">01 / SOURCE</div><h2>Prepare a project</h2><p>Keep your own iOS app source in a ZIP or in the repository. The project needs a valid Xcode project or workspace.</p></article>
+    <article class="card"><div class="num">02 / CLOUD</div><h2>Run GitHub Actions</h2><p>GitHub provides a hosted macOS runner that can build supported Xcode projects remotely.</p></article>
+    <article class="card"><div class="num">03 / OUTPUT</div><h2>Get the artifact</h2><p>When a workflow finishes successfully, open its run and download the artifact from the bottom of the run page.</p></article>
+  </section>
+  <section class="section">
+    <h2>Important</h2>
+    <div class="notice"><strong>This page is a dashboard, not a compiler.</strong> GitHub Pages only hosts the website. Compilation happens separately in GitHub Actions. The current workflow is for ordinary iOS app projects; it does not build injected game tweaks or bypass app protections. An unsigned IPA also needs valid signing before iOS can install it.</div>
+  </section>
+  <footer><span>FILE2DYLIB · GitHub Pages</span><span>Built for a mobile-first workflow</span></footer>
+</main>
+</body>
+</html>
