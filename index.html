@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File2DyLib — iOS Build</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111624;--line:#273249;--muted:#9aa8bf;--accent:#65e6b4;--blue:#6ca8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#15253a 0,transparent 45%),var(--bg);color:#eef4ff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(760px,calc(100% - 32px));margin:8vh auto}.brand{color:var(--accent);font-weight:800;letter-spacing:.08em;font-size:13px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.04;margin:14px 0}p{color:var(--muted)}
+.panel{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#151d2d,#0e1320);box-shadow:0 24px 80px #0005}
+.step{display:flex;gap:14px;margin:18px 0}.num{flex:0 0 30px;height:30px;border-radius:9px;background:#1b3c39;color:var(--accent);display:grid;place-items:center;font-weight:800}
+h2{font-size:18px;margin:0 0 5px}a.button{display:inline-block;margin-top:12px;padding:12px 17px;border-radius:12px;background:var(--accent);color:#07130f;text-decoration:none;font-weight:800}
+code{color:#c6d9ff;background:#1b2639;padding:2px 6px;border-radius:6px}.note{font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+</style>
+</head>
+<body><main>
+<div class="brand">FILE2DYLIB / CLOUD BUILD</div>
+<h1>Build your iOS app<br>from your iPhone.</h1>
+<p>Use a macOS runner in GitHub Actions to compile your own Xcode project and package an unsigned IPA.</p>
+<section class="panel">
+<h2>How to build</h2>
+<div class="step"><div class="num">1</div><div><b>Add your source project</b><p>Upload an iOS project containing an <code>.xcodeproj</code> or <code>.xcworkspace</code> to this repository.</p></div></div>
+<div class="step"><div class="num">2</div><div><b>Start the cloud build</b><p>Open the Actions tab, choose <code>Build unsigned IPA</code>, then tap <code>Run workflow</code>.</p></div></div>
+<div class="step"><div class="num">3</div><div><b>Download the result</b><p>When the workflow finishes, download the <code>unsigned-ipa</code> artifact from the run summary.</p></div></div>
+<a class="button" href="https://github.com/mylovestroblox-create/File2DyLib/actions/workflows/build-ipa.yml">Open build workflow ↗</a>
+<p class="note">Builds ordinary iOS apps only. The IPA is unsigned and must be signed through a legitimate developer workflow before installation. This page does not compile in the browser; GitHub's macOS runner does the compilation.</p>
+</section>
+</main></body></html>
