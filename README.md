@@ -1,23 +1,53 @@
 # File2DyLib
 
-A GitHub Actions based iOS build starter. It builds an **unsigned IPA** from an iOS app project committed to this repository. It does not sign, install, inject, or modify third-party apps.
+<p align="center">
+  <strong>Build from your iPhone. Compile in the cloud.</strong><br>
+  A compact iOS companion for preparing projects and tracking a remote Xcode build.
+</p>
 
-## Use from iPhone
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-iOS-111827?style=for-the-badge&logo=apple">
+  <img alt="Build" src="https://img.shields.io/badge/build-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions">
+  <img alt="Swift" src="https://img.shields.io/badge/SwiftUI-F05138?style=for-the-badge&logo=swift">
+</p>
 
-1. Add your own iOS app source project to this repository. Include an `.xcodeproj` or `.xcworkspace`.
-2. Open **Actions → Build unsigned IPA → Run workflow**.
-3. Enter the Xcode scheme used by your project (or leave it blank to use the first shared scheme).
-4. When the run finishes, open its summary and download the `unsigned-ipa` artifact.
+## ✨ About
 
-## What this starter supports
+**File2DyLib** is an iPhone-first companion for working with your own iOS projects. It gives the workflow a clean mobile home while GitHub Actions provides the macOS environment required by Xcode.
 
-- Swift / Objective-C iOS app projects built with Xcode.
-- GitHub-hosted macOS runners.
-- Unsigned `.ipa` artifact output for later signing with a legitimate developer workflow.
+The app includes a polished dark interface, project-file selection, and a simple overview of the cloud build pipeline. The repository also contains a starter Xcode project and a workflow that packages a normal iOS app as an unsigned IPA.
 
-## Limitations
+## 📱 App features
 
-- This is not a browser-based Xcode compiler; GitHub Actions performs the build in the cloud.
-- The output is unsigned and will not install until signed for a device.
-- This starter intentionally does not build game cheats, inject code into third-party apps, or bypass app protections.
-- A standalone tweak/dylib build pipeline is not included.
+- Native SwiftUI interface
+- Dark, mobile-first layout
+- Project archive and folder picker
+- Build pipeline overview
+- Designed for iPhone and iPad
+
+## ☁️ Cloud build
+
+1. Put your own Xcode project (.xcodeproj or .xcworkspace) in this repository.
+2. Open **Actions → Build unsigned IPA**.
+3. Tap **Run workflow**.
+4. When the run completes, download the **unsigned-ipa** artifact.
+
+The included workflow also runs when app source files change.
+
+## ⚠️ Important
+
+- Xcode compilation happens on a GitHub-hosted macOS runner, not locally on the iPhone.
+- The generated IPA is **unsigned** and needs a valid signing method before installation.
+- This starter targets ordinary iOS app projects. It does not inject code into third-party apps, bypass app protections, or build game-cheat functionality.
+- The current version is a starter app: choosing a file in the interface does not upload it to GitHub automatically yet.
+
+## 🧰 Project structure
+
+- **File2DyLib.xcodeproj/** — native Xcode project
+- **File2DyLib/File2DyLibApp.swift** — app entry point
+- **File2DyLib/ContentView.swift** — SwiftUI interface
+- **.github/workflows/** — cloud build automation
+
+## License
+
+Personal project starter. Add a license before redistributing.
