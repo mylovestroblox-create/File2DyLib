@@ -1,0 +1,92 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: "Xcode scheme (leave blank to auto-detect the first shared scheme)"
+        required: false
+        type: string
+  push:
+    paths:
+      - "**/*.xcodeproj/**"
+      - "**/*.xcworkspace/**"
+      - "**/*.swift"
+      - "**/*.m"
+      - "**/*.mm"
+      - ".github/workflows/build-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+
+      - name: Find project and scheme
+        id: project
+        shell: bash
+        run: |
+          WORKSPACE=$(find . -maxdepth 4 -name "*.xcworkspace" -not -path "*/Pods/*" | head -n 1)
+          PROJECT=$(find . -maxdepth 4 -name "*.xcodeproj" -not -path "*/Pods/*" | head -n 1)
+          if [ -n "$WORKSPACE" ]; then
+            echo "kind=workspace" >> "$GITHUB_OUTPUT"
+            echo "path=$WORKSPACE" >> "$GITHUB_OUTPUT"
+            CONTAINER=(-workspace "$WORKSPACE")
+          elif [ -n "$PROJECT" ]; then
+            echo "kind=project" >> "$GITHUB_OUTPUT"
+            echo "path=$PROJECT" >> "$GITHUB_OUTPUT"
+            CONTAINER=(-project "$PROJECT")
+          else
+            echo "No .xcodeproj or .xcworkspace found in the repository."
+            exit 1
+          fi
+          SCHEME="${{ inputs.scheme }}"
+          if [ -z "$SCHEME" ]; then
+            SCHEME=$(xcodebuild "${CONTAINER[@]}" -list -json | /usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); k="workspace" if "workspace" in d else "project"; print(d[k]["schemes"][0])')
+          fi
+          echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
+
+      - name: Archive app (unsigned)
+        shell: bash
+        run: |
+          if [ "${{ steps.project.outputs.kind }}" = "workspace" ]; then
+            CONTAINER=(-workspace "${{ steps.project.outputs.path }}")
+          else
+            CONTAINER=(-project "${{ steps.project.outputs.path }}")
+          fi
+          xcodebuild "${CONTAINER[@]}" \
+            -scheme "${{ steps.project.outputs.scheme }}" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO archive
+
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find "$RUNNER_TEMP/App.xcarchive/Products/Applications" -maxdepth 1 -name "*.app" -print -quit)
+          if [ -z "$APP" ]; then
+            echo "No .app product found in archive."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qr "$GITHUB_WORKSPACE/unsigned.ipa" Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
